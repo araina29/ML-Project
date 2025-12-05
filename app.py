@@ -4,5 +4,37 @@ from langchain_core.output_parsers import StrOutputParser
 
 import streamlit as st
 import os
-
 from dotenv import load_dotenv
+
+# Load environment variables from .env
+load_dotenv()
+
+# Set tracing (optional)
+os.environ["LANGCHAIN_TRACING_V2"] = "true"
+
+# Ensure API keys exist (optional safety)
+openai_key = os.getenv("OPENAI_API_KEY")
+langchain_key = os.getenv("LANGCHAIN_API_KEY")
+
+# Prompt Template
+prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", "You are a helpful assistant. Please respond to the queries."),
+        ("user", "Question: {question}")
+    ]
+)
+
+# Streamlit UI
+st.title("LangChain Demo with OPENAI API")
+input_text = st.text_input("Search the topic you want:")
+
+# LLM
+llm = ChatOpenAI(model="gpt-3.5-turbo")
+output_parser = StrOutputParser()
+
+# Chain: prompt → model → parser
+chain = prompt | llm | output_parser
+
+if input_text:
+    response = chain.invoke({"question": input_text})
+    st.write(response)

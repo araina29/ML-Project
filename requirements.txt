@@ -1,25 +1,13 @@
-langchain_openai 
-langchain_core
-python-dotenv
-streamlit
+langchain==0.1.17
+langchain-core==0.1.52
+langchain-openai==0.0.7
+langchainhub==0.1.14
 
-langchain_community
-langserve
-fastapi
-uvicorn
-sse_starlette
-bs4
-pypdf
-chromadb
-faiss-cpu
-groq
-cassio
-beautifulsoup4
-langchain-groq
-wikipedia
-arxiv
-langchainhub
-sentence_transformers
-PyPDF2
-langchain-objectbox
-'''
+# Ollama local model support
+ollama==0.1.8
+
+# Streamlit UI
+streamlit==1.35.0
+
+# Environment variable loading
+python-dotenv==1.0.1
